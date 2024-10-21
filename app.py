@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 import json
 
 # Load environment variables from .env file
-load_dotenv()
+load_dotenv(".env")
 
 st.header("Chat with the Streamlit docs 💬 📚")
 
@@ -18,8 +18,8 @@ if 'openai_api_key' not in st.session_state:
     st.session_state.openai_api_key = ""
 
 # Input for OpenAI API Key
-st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:", 
-                                                         type="password", 
+st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:",
+                                                         type="password",
                                                          value=st.session_state.openai_api_key)
 
 # Initialize session state for messages
