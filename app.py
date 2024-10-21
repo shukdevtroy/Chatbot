@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 import json
 
 # Load environment variables from .env file
-load_dotenv(".env")
+load_dotenv("")
 
 st.header("Chat with the Streamlit docs 💬 📚")
 
