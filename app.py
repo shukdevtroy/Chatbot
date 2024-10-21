@@ -20,11 +20,11 @@ if 'openai_api_key' not in st.session_state:
 st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:", type="password",
                                                          value=st.session_state.openai_api_key)
 
-# Add a text input for the username
-if 'username' not in st.session_state:
-    st.session_state.username = ""
+# Add a text input for the phone number
+if 'phone_number' not in st.session_state:
+    st.session_state.phone_number = ""
 
-st.session_state.username = st.sidebar.text_input("Enter your username:")
+st.session_state.phone_number = st.sidebar.text_input("Enter your phone number:")
 
 # Initialize session state for messages
 if "messages" not in st.session_state:
@@ -68,16 +68,16 @@ def load_data(uploaded_files):
 
 # Function to save the conversation
 def save_conversation():
-    if st.session_state.username:
+    if st.session_state.phone_number:
         conversation_entry = {
-            "username": st.session_state.username,
+            "phone_number": st.session_state.phone_number,
             "messages": st.session_state.messages
         }
         with open("conversations.json", "a") as f:
             json.dump(conversation_entry, f)
             f.write("\n")
     else:
-        st.warning("Please enter a username before saving the conversation.")
+        st.warning("Please enter a phone number before saving the conversation.")
 
 # Function to load previous conversations
 def load_conversations():
@@ -92,8 +92,8 @@ def load_conversations():
                     st.error("Error decoding JSON from conversations file. Please check the file.")
                     continue
             
-            # Filter conversations based on the current username
-            return [conv for conv in conversations if isinstance(conv, dict) and "username" in conv and conv["username"] == st.session_state.username]
+            # Filter conversations based on the current phone number
+            return [conv for conv in conversations if isinstance(conv, dict) and "phone_number" in conv and conv["phone_number"] == st.session_state.phone_number]
     return []
 
 # Function to delete selected conversations
