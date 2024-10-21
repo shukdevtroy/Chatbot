@@ -6,3 +6,4 @@ openai==0.27.0  # Adjust if needed based on your OpenAI library version
 langchain-community
 llama-index
 llama-index-core
+llama-index-embeddings-openai
