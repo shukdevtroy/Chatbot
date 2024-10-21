@@ -69,11 +69,11 @@ def load_data(uploaded_files):
 # Function to save the conversation
 def save_conversation():
     if st.session_state.username:
+        conversation_entry = {
+            "username": st.session_state.username,
+            "messages": st.session_state.messages
+        }
         with open("conversations.json", "a") as f:
-            conversation_entry = {
-                "username": st.session_state.username,
-                "messages": st.session_state.messages
-            }
             json.dump(conversation_entry, f)
             f.write("\n")
     else:
