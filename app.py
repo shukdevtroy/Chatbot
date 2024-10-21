@@ -50,6 +50,9 @@ def read_docx(file):
         text += paragraph.text + '\n'
     return text
 
+# Specify Tesseract path (adjust if necessary)
+pytesseract.pytesseract.tesseract_cmd = '/usr/bin/tesseract'
+
 # Function to read image files and extract text
 def read_image(file):
     image = Image.open(file)
