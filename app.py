@@ -1,7 +1,6 @@
 import streamlit as st
 from llama_index.core import VectorStoreIndex, Document
 from llama_index.llms.openai import OpenAI
-from llama_index.core import Settings
 import os
 import pdfplumber
 from docx import Document as DocxDocument
@@ -18,8 +17,7 @@ if 'openai_api_key' not in st.session_state:
     st.session_state.openai_api_key = ""
 
 # Input for OpenAI API Key
-st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:",
-                                                         type="password",
+st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:", type="password",
                                                          value=st.session_state.openai_api_key)
 
 # Initialize session state for messages
@@ -46,8 +44,12 @@ def read_docx(file):
 
 @st.cache_resource(show_spinner=False)
 def load_data(uploaded_files):
+    # Create the LLM instance outside the cache
+    llm = OpenAI(model="gpt-3.5-turbo", temperature=0.5,
+                 system_prompt="You are an expert on the Streamlit Python library and your job is to answer technical questions. Assume that all questions are related to the Streamlit Python library. Keep your answers technical and based on facts – do not hallucinate features.")
+    
+    docs = []
     with st.spinner("Loading and indexing the documents – hang tight! This should take 1-2 minutes."):
-        docs = []
         for uploaded_file in uploaded_files:
             if uploaded_file.type == "application/pdf":
                 text = read_pdf(uploaded_file)
@@ -56,10 +58,7 @@ def load_data(uploaded_files):
                 text = read_docx(uploaded_file)
                 docs.append(Document(text=text))
 
-        Settings.llm = OpenAI(model="gpt-3.5-turbo", temperature=0.5,
-                              system_prompt="You are an expert on the Streamlit Python library and your job is to answer technical questions. Assume that all questions are related to the Streamlit Python library. Keep your answers technical and based on facts – do not hallucinate features.")
-
-        index = VectorStoreIndex.from_documents(docs, settings=Settings.llm)
+        index = VectorStoreIndex.from_documents(docs, settings=llm)
         return index
 
 # Function to save the conversation
