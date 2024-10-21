@@ -74,8 +74,6 @@ def save_conversation():
         if isinstance(conversation_data, dict):
             json.dump(conversation_data, f)
             f.write("\n")
-        else:
-            print("Warning: Attempted to save a non-dictionary conversation_data:", conversation_data)
 
 # Function to load previous conversations
 def load_conversations():
@@ -161,13 +159,16 @@ if st.session_state.show_conversations:
     if conversations:
         selected_indices = []
         for i, conv in enumerate(conversations):
-            st.sidebar.write(f"Conversation {i + 1}:")
-            for message in conv.get('messages', []):
-                st.sidebar.write(f"{message['role']}: {message['content']}")
-            st.sidebar.write(f"Files: {', '.join(conv.get('file_names', []))}")
-            # Checkbox for selecting conversation to delete
-            if st.sidebar.checkbox(f"Select Conversation {i + 1} for Deletion", key=f"delete_checkbox_{i}"):
-                selected_indices.append(i)
+            if isinstance(conv, dict):  # Ensure conv is a dictionary
+                st.sidebar.write(f"Conversation {i + 1}:")
+                for message in conv.get('messages', []):  # Use get safely
+                    st.sidebar.write(f"{message['role']}: {message['content']}")
+                st.sidebar.write(f"Files: {', '.join(conv.get('file_names', []))}")
+                # Checkbox for selecting conversation to delete
+                if st.sidebar.checkbox(f"Select Conversation {i + 1} for Deletion", key=f"delete_checkbox_{i}"):
+                    selected_indices.append(i)
+            else:
+                print("Warning: Encountered a non-dictionary conversation:", conv)
 
         if st.sidebar.button("Delete Selected Conversations"):
             if selected_indices:
