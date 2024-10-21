@@ -7,5 +7,3 @@ langchain-community
 llama-index
 llama-index-core
 llama-index-embeddings-openai
-Pillow 
-pytesseract
