@@ -15,7 +15,7 @@ st.header("Chat with the Streamlit docs 💬 📚")
 
 # Sidebar for OpenAI API Key
 if 'openai_api_key' not in st.session_state:
-    st.session_state.openai_api_key = os.environ["OPENAI_API_KEY"]
+    st.session_state.openai_api_key = ""
 
 # Input for OpenAI API Key
 st.session_state.openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key:",
