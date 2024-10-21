@@ -10,7 +10,7 @@ import json
 # Load environment variables from .env file
 load_dotenv("")
 
-st.header("Chat with the Streamlit docs 💬 📚")
+st.header("Chat with the uploaded docs 💬 📚")
 
 # Sidebar for OpenAI API Key
 if 'openai_api_key' not in st.session_state:
